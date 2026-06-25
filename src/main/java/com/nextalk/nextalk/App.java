@@ -1,5 +1,6 @@
 package com.nextalk.nextalk;
 
+import com.nextalk.nextalk.database.DatabaseManager;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -9,6 +10,9 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
+        // Initialize database first
+        DatabaseManager.initialize();
+
         FXMLLoader loader = new FXMLLoader(
                 getClass().getResource("/com/nextalk/nextalk/login-view.fxml")
         );
