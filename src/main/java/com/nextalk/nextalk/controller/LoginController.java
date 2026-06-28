@@ -19,7 +19,6 @@ public class LoginController {
 
     @FXML
     public void initialize() {
-        // Click on Register link → open Register screen
         registerLink.setOnMouseClicked(e -> openRegisterScreen());
     }
 
@@ -36,8 +35,19 @@ public class LoginController {
         User user = UserDAO.loginUser(username, password);
 
         if (user != null) {
-            System.out.println("Login successful: " + user.getUsername());
-            // TODO: Open chat screen (next step)
+            try {
+                FXMLLoader loader = new FXMLLoader(
+                        getClass().getResource("/com/nextalk/nextalk/chat-view.fxml")
+                );
+                Stage stage = (Stage) usernameField.getScene().getWindow();
+                Scene scene = new Scene(loader.load(), 900, 580);
+                ChatController chatController = loader.getController();
+                chatController.setCurrentUser(user.getUsername());
+                stage.setScene(scene);
+                stage.setResizable(true);
+            } catch (Exception e) {
+                errorLabel.setText("Error: " + e.getMessage());
+            }
         } else {
             errorLabel.setText("Invalid username or password!");
         }
